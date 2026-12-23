@@ -53,7 +53,7 @@ def seed_title(data, save, settings, frozen, checkpoint):
     return seeds
 
 def release_runs(root, stage, plan, pkg, lock, frozen):
-    exe = stage / "vodka.exe"
+    exe = stage / "vodkarus.exe"
     game, seed, save = (full_path(plan[k]) for k in ("game", "cache", "prologue"))
     require(game.name.lower() == GAME and game.is_file() and save.name == "7952987A", "game or checkpoint")
     settings = full_path(plan["settings"])
@@ -117,7 +117,7 @@ def virage_run(root, plan, stage, role, track, visual):
     runs = root / (track + ("-visual-" if visual else "-scored-") + role)
     require(not runs.exists(), "reused run destination")
     args = ["powershell.exe", "-NoProfile", "-NonInteractive", "-File", SCRIPTS / "virage/run-vodka-virage.ps1",
-            "-Executable", stage / "vodka.exe", "-Role", role, "-Track", track, "-RunsDir", runs,
+            "-Executable", stage / "vodkarus.exe", "-Role", role, "-Track", track, "-RunsDir", runs,
             "-Profile", root / "profile.json", "-Inventory", root / ("B.json" if role == "B" else "A.json"),
             "-RuntimeSha256", plan["runtimeSha256"]]
     for flag, key in (("GameExe", "game"), ("SuiteRoot", "suite"), ("VirageDir", "virage"),

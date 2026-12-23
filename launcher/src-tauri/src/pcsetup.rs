@@ -34,7 +34,7 @@ pub(crate) const SHADOW_OD: &str = "nvidia-od/191ecaed66eea3b1.compute.dxil";
 // Pin one digest over the sorted release manifest (name, NUL, binary SHA-256), including
 // the guarded variant. Regenerate with bundled_shader_fingerprint when shipping changed
 // replacements. Launcher-only builds never read Cargo's DXC outputs.
-const SHADER_PACK_SHA256: &str = "03e8773e743584e3a0e762ad6f9ba4a841188eb80fc4dfc84c0a62004b7a8744";
+const SHADER_PACK_SHA256: &str = "1b7624cb7e043345b04e393a2f2f4a5c2644b880ff7559318c6645b8d213f42b";
 
 fn shader_fingerprint(dir: &Path, names: &[&str]) -> Result<String> {
     shader_fingerprint_with(dir, names, |_| None)
@@ -138,7 +138,7 @@ pub(crate) fn core_mismatch(selected: &Path) -> Option<CoreMismatch> {
         return None;
     }
     let launcher = std::env::current_exe().ok()?;
-    compare_cores(selected, &launcher.with_file_name("vodka.exe"), env!("VODKA_BUILD_ID"))
+    compare_cores(selected, &launcher.with_file_name("vodkarus.exe"), env!("VODKA_BUILD_ID"))
 }
 
 fn compare_cores(selected: &Path, sibling: &Path, launcher_build: &'static str) -> Option<CoreMismatch> {
@@ -195,7 +195,7 @@ impl SelectedRuntime {
             Self::Paired => format!("build {}", env!("VODKA_BUILD_ID")),
             Self::Unpaired(None) => "a runtime without a readable build ID".to_owned(),
             Self::Unpaired(Some(id)) => match KNOWN_OLD_RUNTIMES.iter().find(|(known, _)| known == id) {
-                Some((_, version)) => format!("VODKA {version} (build {id})"),
+                Some((_, version)) => format!("Vodkarus {version} (build {id})"),
                 None => format!("build {id}"),
             },
         }
@@ -221,8 +221,8 @@ impl SidecarRepair {
         match self {
             Self::Nothing | Self::Restored(_) => None,
             Self::OtherRuntime(runtime) => Some(format!(
-                ". Missing declarations were not restored because the selected vodka.exe is {} and this launcher is build {}. \
-                 Select vodka.exe and shader-replace from the same release as this launcher.",
+                ". Missing declarations were not restored because the selected vodkarus.exe is {} and this launcher is build {}. \
+                 Select vodkarus.exe and shader-replace from the same release as this launcher.",
                 runtime.describe(),
                 env!("VODKA_BUILD_ID"),
             )),
@@ -347,14 +347,14 @@ fn shader_pack_issue(
             let (status, detail) = match runtime {
                 SelectedRuntime::Paired => return None,
                 SelectedRuntime::Unpaired(Some(_)) => (Status::Bad, format!(
-                    "{pack} The selected vodka.exe is {}. Mixing tile formats across releases causes horizontal \
-                     shadow striping and broken lighting. Select vodka.exe and shader-replace from the same release.",
+                    "{pack} The selected vodkarus.exe is {}. Mixing tile formats across releases causes horizontal \
+                     shadow striping and broken lighting. Select vodkarus.exe and shader-replace from the same release.",
                     runtime.describe()
                 )),
                 SelectedRuntime::Unpaired(None) => (Status::Warn, format!(
-                    "{pack} The selected vodka.exe has no matching release stamp (custom/dev build). \
+                    "{pack} The selected vodkarus.exe has no matching release stamp (custom/dev build). \
                      A core based on v0.8.1 or older causes horizontal shadow striping with this pack. \
-                     If shadows or lighting look wrong, restore the official vodka.exe from this release."
+                     If shadows or lighting look wrong, restore the official vodkarus.exe from this release."
                 )),
             };
             return Some(Check::new("shaders", "Shader replacements", status, detail));
@@ -457,7 +457,7 @@ pub struct Check {
     /// Label of a button that opens a preview of an exact, reversible change
     /// (never part of a bulk fix). `admin` and `reboot` describe it too.
     pub review: Option<&'static str>,
-    /// VODKA's earlier change is still in place and can be undone here,
+    /// Vodkarus's earlier change is still in place and can be undone here,
     /// even when the row is OK.
     pub restore: bool,
     /// A change is configured and waits for a restart of Windows.
@@ -676,7 +676,7 @@ mod tests {
     fn setup_runner_rejects_invalid_checks_and_fixes() {
         let temp = tempfile::tempdir().unwrap();
         let title = temp.path().join(crate::config::GAME_EXE);
-        let launcher = temp.path().join("VODKA-Launcher.exe");
+        let launcher = temp.path().join("VODKARUS-Launcher.exe");
         let missing = temp.path().join("missing.exe");
         fs::write(&title, b"fixture").unwrap();
         fs::write(&launcher, b"fixture").unwrap();
@@ -955,7 +955,7 @@ mod shared_tests {
         let skipped = repair(&dir, &expected, old.clone());
         assert_eq!(skipped, SidecarRepair::OtherRuntime(old));
         let note = skipped.note().unwrap();
-        assert!(note.contains("VODKA v0.6.0") && note.contains(OLD_RUNTIME), "{note}");
+        assert!(note.contains("Vodkarus v0.6.0") && note.contains(OLD_RUNTIME), "{note}");
         assert_eq!(listing(&dir), before);
 
         // Even a launcher paired with its runtime never writes into it.
@@ -1035,7 +1035,7 @@ mod shared_tests {
         remove_sidecars(&bundled);
         let before = listing(&bundled);
         config.paths.shader_replace.clear();
-        config.paths.larp_exe = temp.path().join("vodka.exe");
+        config.paths.larp_exe = temp.path().join("vodkarus.exe");
         repair_bundled_promoted_sidecars(&config, temp.path());
         assert_eq!(listing(&bundled), before);
         let check = check_shader_replace(&config, temp.path());
@@ -1054,7 +1054,7 @@ mod shared_tests {
         const CURRENT: &str = "926b76cb0a93-20261215054955";
         let temp = tempfile::tempdir().unwrap();
         let selected = temp.path().join("custom.exe");
-        let sibling = temp.path().join("vodka.exe");
+        let sibling = temp.path().join("vodkarus.exe");
         let stamp = |file: &Path, id: &str| {
             fs::write(file, format!("MZ\0VODKA-BUILD-ID:{id};")).unwrap();
         };
@@ -1068,7 +1068,7 @@ mod shared_tests {
         assert!(check().unwrap().bundled.is_none());
         stamp(&sibling, OLD_RUNTIME);
         assert!(check().unwrap().bundled.is_none());
-        assert!(compare_cores(&sibling, &temp.path().join("./vodka.exe"), CURRENT).unwrap().bundled.is_none());
+        assert!(compare_cores(&sibling, &temp.path().join("./vodkarus.exe"), CURRENT).unwrap().bundled.is_none());
         stamp(&sibling, CURRENT);
         let offer = check().unwrap();
         assert_eq!(offer.selected, selected);
@@ -1091,7 +1091,7 @@ mod shared_tests {
         assert_eq!(SelectedRuntime::of(None, launcher), SelectedRuntime::Unpaired(None));
         let old = SelectedRuntime::of(Some(OLD_RUNTIME.to_owned()), launcher);
         assert_eq!(old, SelectedRuntime::Unpaired(Some(OLD_RUNTIME.to_owned())));
-        assert_eq!(old.describe(), format!("VODKA v0.6.0 (build {OLD_RUNTIME})"));
+        assert_eq!(old.describe(), format!("Vodkarus v0.6.0 (build {OLD_RUNTIME})"));
         let other = SelectedRuntime::of(Some("0123456789ab-20260101000000".to_owned()), launcher);
         assert_eq!(other.describe(), "build 0123456789ab-20260101000000");
     }
@@ -1189,14 +1189,14 @@ mod shared_tests {
             }
         }
         let temp = tempfile::tempdir().unwrap();
-        let exe = temp.path().join("vodka.exe");
+        let exe = temp.path().join("vodkarus.exe");
         for bytes in ["MZ", "MZ\0VODKA-BUILD-ID:dev;"] {
             fs::write(&exe, bytes).unwrap();
             let runtime = SelectedRuntime::of(crate::updater::installed_build_id(&exe), launcher);
             let issue = check(Some(runtime)).unwrap();
             assert_eq!(issue.status, Status::Warn);
             assert!(issue.fix.is_none());
-            for term in [launcher, "custom/dev", "v0.8.1 or older", "horizontal shadow striping", "official vodka.exe"] {
+            for term in [launcher, "custom/dev", "v0.8.1 or older", "horizontal shadow striping", "official vodkarus.exe"] {
                 assert!(issue.detail.contains(term), "{}", issue.detail);
             }
         }

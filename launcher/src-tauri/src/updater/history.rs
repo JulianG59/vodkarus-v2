@@ -15,7 +15,7 @@ fn rollback_version(tag: &str) -> Result<SemVer> {
     ensure!(
         version >= parse_semver(FIRST_PAIRED_BUILD).unwrap()
             && version < parse_semver(CURRENT_VERSION).context("Invalid launcher version")?,
-        "Choose an older VODKA release from v{FIRST_PAIRED_BUILD} onward"
+        "Choose an older Vodkarus release from v{FIRST_PAIRED_BUILD} onward"
     );
     Ok(version)
 }
@@ -126,6 +126,9 @@ pub(super) fn release(source: Source, tag: Option<&str>) -> Result<UpdateInfo> {
 pub(super) fn rollback(tag: &str) -> Result<UpdateInfo> {
     rollback_version(tag)?;
     release(Source::GitHub, Some(tag)).or_else(|github| {
+        if !super::MIRROR_ENABLED {
+            return Err(anyhow!("Could not verify {tag}. GitHub: {github:#}"));
+        }
         release(Source::Mirror, Some(tag)).map_err(|mirror| {
             anyhow!("Could not verify {tag}. GitHub: {github:#}. Mirror: {mirror:#}")
         })
@@ -154,6 +157,9 @@ fn list(source: Source) -> Result<Vec<UpdateInfo>> {
 
 pub fn previous_releases() -> Result<Vec<UpdateInfo>> {
     list(Source::GitHub).or_else(|github| {
+        if !super::MIRROR_ENABLED {
+            return Err(anyhow!("Could not list releases. GitHub: {github:#}"));
+        }
         list(Source::Mirror).map_err(|mirror| {
             anyhow!("Could not list releases. GitHub: {github:#}. Mirror: {mirror:#}")
         })
@@ -163,7 +169,7 @@ pub fn previous_releases() -> Result<Vec<UpdateInfo>> {
 // The checksum authenticates the ZIP against the release metadata. Check the
 // actual payload as well to catch mislabelled or mixed release artifacts.
 pub(super) fn build_stamp(exe: &[u8]) -> Result<&[u8]> {
-    ensure!(exe.starts_with(b"MZ"), "Not a VODKA executable");
+    ensure!(exe.starts_with(b"MZ"), "Not a Vodkarus executable");
     let mut stamp = None;
     for (offset, _) in exe.iter().enumerate().filter(|(_, b)| **b == b'V') {
         let Some(id) = exe[offset..]
@@ -179,12 +185,12 @@ pub(super) fn build_stamp(exe: &[u8]) -> Result<&[u8]> {
         {
             ensure!(
                 stamp.is_none_or(|prev| prev == id),
-                "Conflicting VODKA build IDs"
+                "Conflicting Vodkarus build IDs"
             );
             stamp = Some(id);
         }
     }
-    stamp.context("Missing VODKA build ID")
+    stamp.context("Missing Vodkarus build ID")
 }
 
 // A suffix alone does not prove this is a self-update artifact. The runner
@@ -321,7 +327,7 @@ mod tests {
         for nullable in [false, true] {
             let mut json = serde_json::json!({
                 "tag_name":"v0.5.0", "draft":false, "prerelease":false,
-                "html_url":"https://github.com/skuza-oss/vodka/releases/tag/v0.5.0"
+                "html_url":format!("https://github.com/{}/releases/tag/v0.5.0", super::super::REPO)
             });
             if nullable {
                 json["name"] = serde_json::Value::Null;

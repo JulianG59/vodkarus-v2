@@ -7,6 +7,7 @@ mod agility;
 mod batch_contexts;
 mod census;
 mod copyback;
+mod discord;
 mod evidence;
 mod first_person_fov;
 mod heap_events;
@@ -82,7 +83,7 @@ static BUILD_ID: &str = concat!("VODKA-BUILD-ID:", env!("VODKA_BUILD_ID"), ";");
 
 #[derive(Parser)]
 #[command(
-    name = "vodka",
+    name = "vodkarus",
     version,
     about = "VODKA - Run an Xbox Series title natively on Windows"
 )]
@@ -438,6 +439,7 @@ fn main() -> Result<()> {
             if execute {
                 mods::start_ultrawide(exe.parent());
                 mods::load_mods();
+                discord::start(mods::start_trainer());
             }
             run::run(&exe, unimplemented, strict, execute, console, stream_budget, card_budget, &title_args)
         }

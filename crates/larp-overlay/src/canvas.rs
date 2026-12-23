@@ -5,8 +5,8 @@ use crate::text::TextStyle;
 use crate::theme::Rgb;
 use std::ops::Range;
 
-/// How far the launcher's slabs lean: `skewX(-12deg)`.
-pub const SLANT: f32 = 0.212_556_56;
+/// How far slabs lean. Vodkarus draws the Icarus look: upright, no slant.
+pub const SLANT: f32 = 0.0;
 
 /// A panel drawn: `width` x `height` pixels, rows top to bottom.
 #[derive(Debug, Clone, PartialEq)]

@@ -95,7 +95,7 @@ class Collector(Offline):
             self.assertEqual(env["LARP_FRAME_RATE"], "60")
             self.assertEqual(env["LARP_UPSCALER_SCALE"], scale)
             self.assertEqual(env.get(fallback), "1" if kind == "restart" else None)
-            self.assertEqual(Path(cmd["program"]), root / "candidate/vodka.exe")
+            self.assertEqual(Path(cmd["program"]), root / "candidate/vodkarus.exe")
             self.assertEqual(Path(cmd["cwd"]), root / "candidate")
             self.assertEqual(Path(env["LARP_SHADER_REPLACE"]), root / "candidate/shader-replace")
             caches.append(env["LARP_CACHE_DIR"])

@@ -36,6 +36,29 @@ export const CORE_TOKEN_KEYS = ['bg', 'surface', 'fg', 'accent'] as const
 
 export const PALETTE_PRESETS: PalettePreset[] = [
   {
+    id: 'icarus',
+    backendPreset: 'icarus',
+    name: 'Icarus',
+    tagline: 'Cool graphite & violet',
+    scheme: 'dark',
+    tokens: {
+      bg: '#0c0d0f',
+      'bg-elevated': '#131418',
+      surface: '#191b1f',
+      'surface-hover': '#202227',
+      border: '#22242a',
+      'border-strong': '#32353c',
+      fg: '#e6e7eb',
+      'fg-muted': '#a0a4ac',
+      'fg-subtle': '#646872',
+      accent: '#8264ff',
+      'accent-fg': '#0c0d0f',
+      ok: '#4ade80',
+      warn: '#fbbf24',
+      danger: '#eb5555',
+    },
+  },
+  {
     id: 'ember',
     backendPreset: 'ember',
     name: 'VODKA',
@@ -279,7 +302,7 @@ export function detectActivePreset(theme: Theme): PresetId {
   const found = ALL_PRESETS.find(
     preset => preset.id !== 'ink' && preset.backendPreset === theme.preset,
   )
-  return found ? found.id : 'ember'
+  return found ? found.id : 'icarus'
 }
 
 export function hasCustomTokenOverrides(theme: Theme): boolean {

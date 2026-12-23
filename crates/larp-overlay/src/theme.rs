@@ -89,6 +89,25 @@ impl Theme {
         }
     }
 
+    /// Icarus: the Rob Run menu palette, one cool grey ramp with a violet accent.
+    pub const ICARUS: Self = Self {
+        bg: Rgb::hex(0x0c0d0f),
+        panel: Rgb::hex(0x131418),
+        surface: Rgb::hex(0x191b1f),
+        hover: Rgb::hex(0x202227),
+        line: Rgb::hex(0x22242a),
+        line_strong: Rgb::hex(0x32353c),
+        fg: Rgb::hex(0xe6e7eb),
+        muted: Rgb::hex(0xa0a4ac),
+        subtle: Rgb::hex(0x646872),
+        accent: Rgb::hex(0x8264ff),
+        on_accent: Rgb::hex(0x0c0d0f),
+        ok: Rgb::hex(0x4ade80),
+        warn: Rgb::hex(0xfbbf24),
+        on_warn: Rgb::hex(0x1a1200),
+        danger: Rgb::hex(0xeb5555),
+    };
+
     pub const EMBER: Self = Self {
         bg: Rgb::hex(0x0c0b0a),
         panel: Rgb::hex(0x141210),
@@ -254,13 +273,14 @@ impl Theme {
     /// The launcher sends `ember;accent=#f97316;...`. A named preset resets
     /// the palette. Apply overrides before choosing text for the coloured fills.
     pub fn parse(spec: &str) -> Self {
-        let mut theme = Self::EMBER;
+        let mut theme = Self::ICARUS;
         for part in spec.split(';') {
             let (key, value) = part.split_once('=').unwrap_or(("preset", part));
             let value = value.trim();
             let key = key.trim().to_ascii_lowercase();
             if key == "preset" {
                 theme = match value.to_ascii_lowercase().as_str() {
+                    "icarus" => Self::ICARUS,
                     "ember" => Self::EMBER,
                     "obsidian" => Self::OBSIDIAN,
                     "paper" => Self::PAPER,
@@ -302,8 +322,8 @@ impl Theme {
 mod tests {
     use super::*;
 
-    const PRESETS: [&str; 9] = [
-        "ember", "obsidian", "paper", "vice", "ocean", "leonida", "zinc", "chalk", "ink",
+    const PRESETS: [&str; 10] = [
+        "icarus", "ember", "obsidian", "paper", "vice", "ocean", "leonida", "zinc", "chalk", "ink",
     ];
 
     #[test]
@@ -402,7 +422,7 @@ mod tests {
 
     #[test]
     fn ignores_unknown_and_malformed_values() {
-        assert_eq!(Theme::parse("unknown"), Theme::EMBER);
+        assert_eq!(Theme::parse("unknown"), Theme::ICARUS);
         let spec = "ink;;junk;fg=#abc;bg=1€23;warn=+00123;foo=#123456;preset=missing;ok=#000000ff";
         assert_eq!(Theme::parse(spec), Theme::INK);
     }

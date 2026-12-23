@@ -1,5 +1,5 @@
 //! Native mods: every `.dll` and `.asi` in the `mods` folder beside
-//! `vodka.exe` (and in `LARP_MODS_DIR`, when set) is loaded before the title
+//! `vodkarus.exe` (and in `LARP_MODS_DIR`, when set) is loaded before the title
 //! starts. Ported from LarpCity's `apps/larp/src/mods.rs` (the `mods\`
 //! loader; its MFG Unlocker, `winmm.dll` and host-name parts are not part of
 //! this port). `LARP_NO_MODS=1` turns it off, and `LARP_MODS_DIR_ONLY=1`
@@ -336,4 +336,27 @@ mod tests {
             vec![ModEvent::Failed("m/ViceHook.dll".into(), 126), ModEvent::Loaded("m/x.asi".into())]
         );
     }
+}
+
+/// Starts the built-in Vodkarus trainer (the Nod Menu by Travers in the
+/// Icarus UI, crate `vodkarus-trainer`). It waits on its own thread for the
+/// title image. Settings and its log are in `%LOCALAPPDATA%\Vodkarus\trainer`.
+/// `VODKARUS_TRAINER=0` turns it off.
+pub fn start_trainer() -> bool {
+    let dir = std::env::var_os("LOCALAPPDATA")
+        .map(PathBuf::from)
+        .or_else(|| std::env::current_exe().ok().and_then(|e| e.parent().map(Path::to_path_buf)))
+        .unwrap_or_default()
+        .join("Vodkarus")
+        .join("trainer");
+    extern "C" fn trainer_menu(open: i32) {
+        larp_hle::modules::gameinput::mnk::set_trainer_menu_open(open != 0);
+    }
+    vodkarus_trainer::set_cursor_hook(trainer_menu);
+    if vodkarus_trainer::start(&dir) {
+        tracing::info!(dir = %dir.display(), "vodkarus trainer on");
+        eprintln!("Vodkarus trainer on: Insert opens the menu.");
+        return true;
+    }
+    false
 }

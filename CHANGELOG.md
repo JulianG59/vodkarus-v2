@@ -1,5 +1,45 @@
 # Changelog
 
+## 1.1.0 - Based on VODKA 0.9.0
+
+Vodkarus now runs on **VODKA 0.9.0**: smoother frame pacing, streaming fixes, live DLSS 5 controls and lighting fixes. The full list is in the 0.9.0 section below. Keep your shader cache; a one-time shader update runs on first launch.
+
+- Kept everything from 1.0.3: the trainer, Icarus look, controller support, Discord button and English default.
+- Moved to a new repository. Installs of 1.0.3 or older do not see this release in the updater: download it once by hand, later updates arrive in the launcher again.
+
+## 1.0.3 - Trainer card switching on the right stick
+
+Keep your shader cache: the shaders are unchanged.
+
+- Added right stick left/right in the trainer: jumps to the previous or next card of the current tab (for example Health & Protection, Armour & Defense, Stealth). Right stick up/down still scrolls.
+
+## 1.0.2 - Trainer mouse, dropdowns and tidier menu
+
+Keep your shader cache: the shaders are unchanged.
+
+- Fixed the mouse cursor staying hidden and locked while the trainer menu is open.
+- Fixed dropdowns in the trainer closing as soon as they opened.
+- Sorted the trainer into 14 tabs (Player, Movement, Wanted, Actions, Teleport, Weapons, Vehicle, Driving, World, Chaos, Visuals, Weather, Radio, Settings) with smaller themed cards.
+
+## 1.0.1 - Trainer controller fix
+
+Keep your shader cache: the shaders are unchanged.
+
+- Fixed the trainer not seeing an Xbox controller when a controller mod puts its own `xinput1_4.dll` in the game folder. Hold **RB** and press **D-pad Left** to open the trainer; D-pad moves, **A** selects, **B** goes back, **LB/RB** switch tabs.
+
+## 1.0.0 - Vodkarus: Icarus UI, built-in GTA VI trainer and Discord presence
+
+**First Vodkarus release, based on VODKA v0.8.1.** Keep your shader cache: the shaders are unchanged.
+
+### Vodkarus
+- Added the built-in trainer (ScriptHookVI core and Nod Menu by Travers) in `vodkarus.exe`. Press **Insert** in game to open it. Set `VODKARUS_TRAINER=0` to start without it.
+- Added the Icarus look to the launcher, the trainer menu and the F9/F10 overlays, and made **Icarus** the default theme.
+- Renamed the programs to `vodkarus.exe` and `vodkarus-launcher.exe` and the launcher text to Vodkarus in every language, with a purple logo.
+- The launcher now starts in English and has a language picker at the top.
+- Added Discord Rich Presence while playing (set `VODKARUS_DISCORD_RPC=0` to turn it off).
+- Replaced the sidebar community links with the Vodkarus Discord.
+- Updates now come from the Vodkarus releases; the upstream mirror is off.
+
 ## 0.9.0 - Smooth frame pacing, streaming improvements, live DLSS 5 controls and lighting fixes
 
 **Upgrade from v0.8.1.** Keep your existing shader cache and let the one-time shader update finish on first launch. Unchanged translations and driver pipelines stay warm. Compared with v0.8.1, the verified shader table has updated entries for **10,906 of 25,904 programs on NVIDIA** and **35 of 25,904 per AMD profile**. Both vendors receive road-headlight and ultrawide lighting fixes. The NVIDIA total includes 10,872 programs updated for clothing flicker. Three replacement shaders also change for specular color and local shadows.

@@ -1,5 +1,5 @@
 /* ============================================================================
- * VODKA Launcher Design Tokens
+ * Vodkarus Launcher Design Tokens
  * ----------------------------------------------------------------------------
  * Edit any block below (or use the in-app Palette Studio) to re-skin the
  * entire desktop launcher. Every surface, border, ink, control, and status
@@ -23,6 +23,24 @@
  * ============================================================================ */
 
 :root,
+:root[data-theme="icarus"] {
+  color-scheme: dark;
+  --bg: #0c0d0f;
+  --bg-elevated: #131418;
+  --surface: #191b1f;
+  --surface-hover: #202227;
+  --border: #22242a;
+  --border-strong: #32353c;
+  --fg: #e6e7eb;
+  --fg-muted: #a0a4ac;
+  --fg-subtle: #646872;
+  --accent: #8264ff;
+  --accent-fg: #0c0d0f;
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --danger: #eb5555;
+}
+
 :root[data-theme="ember"] {
   color-scheme: dark;
   --bg: #0c0b0a;

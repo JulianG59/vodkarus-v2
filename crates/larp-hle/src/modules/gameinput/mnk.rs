@@ -351,8 +351,23 @@ pub(crate) fn force_on_foot_mode() -> bool {
     FORCE_ON_FOOT_MODE.load(Relaxed)
 }
 
+static TRAINER_MENU: AtomicBool = AtomicBool::new(false);
+
+/// The built-in trainer's menu is open: free the cursor as F6 does.
+pub fn set_trainer_menu_open(open: bool) {
+    if TRAINER_MENU.swap(open, Relaxed) == open {
+        return;
+    }
+    if open {
+        crate::mouselook::set_captured(std::ptr::null_mut(), false);
+        release_menu_clip();
+    } else {
+        crate::mouselook::clear_motion();
+    }
+}
+
 pub(crate) fn user_unlocked() -> bool {
-    USER_UNLOCKED.load(Relaxed)
+    USER_UNLOCKED.load(Relaxed) || TRAINER_MENU.load(Relaxed)
 }
 
 pub(crate) fn menu_open() -> bool {
@@ -1648,8 +1663,8 @@ fn resolve_bindings_path(
             return (cand.clone(), true);
         }
     }
-    // None exist yet: prefer package root if `vodka.exe` lives in `bin\` beside
-    // `options.ini` or `series-x.cmd`, else beside `vodka.exe`, else `%LOCALAPPDATA%\larp`.
+    // None exist yet: prefer package root if `vodkarus.exe` lives in `bin\` beside
+    // `options.ini` or `series-x.cmd`, else beside `vodkarus.exe`, else `%LOCALAPPDATA%\larp`.
     if let Some(root) = parent_root
         && (root.join("options.ini").is_file() || root.join("series-x.cmd").is_file())
     {
@@ -2305,7 +2320,7 @@ pub(crate) fn reset_defaults() -> Result<PathBuf, String> {
 pub(crate) fn hides_cursor() -> bool {
     enabled()
         && !MENU_OPEN.load(Relaxed)
-        && !USER_UNLOCKED.load(Relaxed)
+        && !user_unlocked()
         && (crate::mouselook::captured() || mouse().centered)
 }
 
@@ -2972,7 +2987,7 @@ pub(super) fn sample(keys: &[KeyState], taps: &mut Taps) -> Option<Sample> {
     // Hold `RightStickMouse` (default Alt) under `NativeAim = 1` to temporarily
     // pause 1:1 camera look and steer the 360-degree Right Stick with the mouse
     // (carjacking, lockpicking, fishing; ignores Alt+Enter / Alt+Tab).
-    let unlocked = USER_UNLOCKED.load(Relaxed);
+    let unlocked = user_unlocked();
     let rs_mouse_held = ui == UiMode::None && manual_stick_held(b, unlocked, held);
 
     // The title's look takes the mouse 1:1 in the world; on its menus (or when

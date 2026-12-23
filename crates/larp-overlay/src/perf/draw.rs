@@ -11,8 +11,8 @@ impl Layout<'_> {
             match block {
                 Block::Header(version) => {
                     widgets::logo(&mut canvas, t, Point::new(r.x, r.y), ROW);
-                    let brand = TextStyle::new(Face::ItalicBlack, 15.0);
-                    let end = left(&mut canvas, r.x + ROW + 7.0, y, "VODKA", brand, t.fg);
+                    let brand = TextStyle::new(Face::Bold, 14.0);
+                    let end = left(&mut canvas, r.x + ROW + 7.0, y, "VODKARUS", brand, t.accent);
                     let version = fit(version, VALUE, r.right() - end - 10.0);
                     right(&mut canvas, r.right(), y, &version, VALUE, t.muted);
                 }
@@ -185,7 +185,8 @@ mod tests {
         }
         // The real rate and its label both occupy the bottom line.
         let ink = |x| picture.pixels.chunks_exact(280).skip(18).any(|row| row[x] != theme.bg.0);
-        assert!((250..264).any(ink));
+        // Upright Icarus faces end the side column a little earlier than italic ones.
+        assert!((230..264).any(ink));
     }
 
     #[test]

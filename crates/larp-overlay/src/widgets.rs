@@ -144,7 +144,7 @@ const SLAB_HIGHLIGHT: f32 = 0.24;
 
 /// A leaning accent slab, the mark of what is chosen.
 pub fn accent_slab(canvas: &mut Canvas, theme: &Theme, rect: Rect) {
-    canvas.slab(rect, SLAB_RADIUS, theme.accent.mix(WHITE, SLAB_HIGHLIGHT), theme.accent);
+    canvas.slab(rect, SLAB_RADIUS, theme.accent, theme.accent);
 }
 
 const STEP_ARROW: f32 = 34.0;

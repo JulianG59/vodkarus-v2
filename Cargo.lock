@@ -241,7 +241,7 @@ checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
 
 [[package]]
 name = "larp"
-version = "0.9.0"
+version = "1.1.0"
 dependencies = [
  "anyhow",
  "blake3",
@@ -258,6 +258,7 @@ dependencies = [
  "memchr",
  "mimalloc",
  "tracing",
+ "vodkarus-trainer",
  "walkdir",
 ]
 
@@ -824,6 +825,13 @@ name = "valuable"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ba73ea9cf16a25df0c8caa16c51acb937d5712a8429db78a3ee29d5dcacd3a65"
+
+[[package]]
+name = "vodkarus-trainer"
+version = "0.1.0"
+dependencies = [
+ "cc",
+]
 
 [[package]]
 name = "walkdir"

@@ -18,7 +18,7 @@ fn open_launcher_log(logs: &Path) -> std::io::Result<File> {
 
 /// Warns in Logs before Play / Prepare Shaders when foreign
 /// files (such as Victory/ReVictory or LarpCity shader packs) are mixed into
-/// VODKA's `shader-replace/` folder.
+/// Vodkarus's `shader-replace/` folder.
 pub(super) fn warn_foreign_shaders(config: &Config, root: &Path, output: &mut Output) {
     let Some(dir) = crate::pcsetup::resolve_shader_replace_dir(config, root) else {
         return;
@@ -437,13 +437,13 @@ impl Runner {
         }
         if report.diagnostics.preparation.console_rejected {
             anyhow::bail!(
-                "The selected vodka.exe is from an older release that does not support --console. Choose the bundled vodka.exe in Settings → Launcher → Folders → VODKA core."
+                "The selected vodkarus.exe is from an older release that does not support --console. Choose the bundled vodkarus.exe in Settings → Launcher → Folders → Vodkarus core."
             );
         }
         if report.unknown_prepare {
             ensure!(
                 mode != "balanced",
-                "Balanced requires a newer VODKA core. Update or choose Fast or Full."
+                "Balanced requires a newer Vodkarus core. Update or choose Fast or Full."
             );
         }
         Ok(report.unknown_prepare)
@@ -532,7 +532,7 @@ impl Runner {
                 diagnostics.observe(output.status.kind, line, &lower);
                 if crate::platform::WRAPPED && output.status.kind == Kind::Shaders {
                     if log_file.is_none()
-                        && let Some(path) = line.text.strip_prefix("VODKA log: ")
+                        && let Some(path) = line.text.strip_prefix("Vodkarus log: ")
                     {
                         let trimmed = path.trim();
                         if !trimmed.is_empty() {

@@ -50,8 +50,9 @@ impl Face {
                 include_bytes!("../assets/SemiBold.ttf"),
                 include_bytes!("../assets/Bold.ttf"),
                 include_bytes!("../assets/Heading.ttf"),
-                include_bytes!("../assets/ItalicBold.ttf"),
-                include_bytes!("../assets/ItalicBlack.ttf"),
+                // Icarus look: upright faces where VODKA leaned.
+                include_bytes!("../assets/SemiBold.ttf"),
+                include_bytes!("../assets/Bold.ttf"),
             ];
             files.map(|bytes| FontRef::try_from_slice(bytes).expect("embedded overlay font"))
         });

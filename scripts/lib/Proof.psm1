@@ -99,7 +99,7 @@ def report_path(name, protected, kind):
         require(proof.read(path).get("kind") == kind, "output would replace unrelated data")
     return path
 
-TOOLS = {"vodka.exe", "vodka-launcher.exe"}
+TOOLS = {"vodkarus.exe", "vodkarus-launcher.exe"}
 STATIC = set("""LICENSE README.md CHANGELOG.md linux/README.md linux/run.sh linux/setup.sh
 linux/common.sh scripts/get-runtimes.ps1 licenses/Archivo-OFL.txt licenses/D3D12MA-LICENSE.txt
 licenses/D3D12MA-NOTICES.txt licenses/NIS-LICENSE.txt licenses/VI-Ultrawide-CREDITS.txt""".split())

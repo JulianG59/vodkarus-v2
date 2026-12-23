@@ -25,9 +25,9 @@ function readable(label, foreground, background) {
   assert.ok(contrast >= 4.5, label + ' contrast ' + contrast.toFixed(2))
 }
 
-test('both pickers offer six named presets that need no saved overrides', () => {
+test('both pickers offer seven named presets that need no saved overrides', () => {
   assert.deepEqual(PALETTE_PRESETS.map(({ id, name }) => [id, name]), [
-    ['ember', 'VODKA'], ['obsidian', 'Obsidian'], ['paper', 'Paper'],
+    ['icarus', 'Icarus'], ['ember', 'VODKA'], ['obsidian', 'Obsidian'], ['paper', 'Paper'],
     ['vice', 'Vice'], ['ocean', 'Ocean'], ['leonida', 'Leonida'],
   ])
   for (const { id, tokens, scheme } of PALETTE_PRESETS) {
@@ -90,7 +90,7 @@ test('header links keep readable opaque text at rest and on hover in every theme
   assert.match(link, /color: var\(--link-fg\);/)
   assert.match(link, /background: var\(--link-bg\);/)
   assert.match(shell, /\.rail-link:hover\s*{\s*background: var\(--link-hi\);/)
-  for (const selector of ['.rail-link', '.rail-link.website', '.rail-link.kofi']) {
+  for (const selector of ['.rail-link', '.rail-link.discord']) {
     const rules = shell.split('\n' + selector + ' {')[1].split('}')[0]
     for (const { id, tokens } of PALETTE_PRESETS) {
       const color = key => {

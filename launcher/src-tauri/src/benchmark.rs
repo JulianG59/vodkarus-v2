@@ -30,6 +30,9 @@ const PACKAGE: &str = "virage-v0.7.3.post1-win-x64";
 // and hosted directly on VODKA's own GitHub / git.gtahub.st releases.
 const SHA256: &str = "6cf62eefc08fa4f4b754e2d645f490c2cffeb32c93f35244c0749e9d197d1423";
 
+/// VODKA release that carries the archive. Vodkarus versions do not match it.
+const UPSTREAM_RELEASE: &str = "0.9.0";
+
 fn download_urls(version: &str) -> [String; 3] {
     let asset = format!("{PACKAGE}.zip");
     [
@@ -344,13 +347,13 @@ fn install(base: &Path, cancel: &CancellationToken) -> Result<Option<PathBuf>> {
         .read_timeout(Duration::from_secs(10))
         .timeout(Duration::from_secs(900))
         .user_agent(format!(
-            "VODKA-Launcher/{}",
+            "Vodkarus-Launcher/{}",
             crate::updater::CURRENT_VERSION
         ))
         .build()?;
     let mut last_error = None;
     let mut archive = None;
-    for url in download_urls(crate::updater::CURRENT_VERSION) {
+    for url in download_urls(UPSTREAM_RELEASE) {
         if cancel.is_cancelled() {
             return Ok(None);
         }
@@ -1128,7 +1131,7 @@ mod tests {
         let mut runner = Command::new("virage.exe");
         let snapshot = settings_for_run(
             &mut runner,
-            Command::new("vodka.exe").env("LARP_XESS_FG", "3"),
+            Command::new("vodkarus.exe").env("LARP_XESS_FG", "3"),
             &config,
             &values,
             &overrides,
@@ -1147,7 +1150,7 @@ mod tests {
         let mut runner = Command::new("virage.exe");
         let snapshot = settings_for_run(
             &mut runner,
-            &Command::new("vodka.exe"),
+            &Command::new("vodkarus.exe"),
             &config,
             &values,
             &overrides,
@@ -1160,7 +1163,7 @@ mod tests {
 
     #[test]
     fn the_core_arguments_reach_virage_without_the_title_arguments() {
-        let mut play = Command::new("vodka.exe");
+        let mut play = Command::new("vodkarus.exe");
         play.args([
             "run",
             "game.exe",

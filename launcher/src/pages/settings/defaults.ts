@@ -23,9 +23,9 @@ export function changedSettings(sections: Section[]): Set<string> {
         const id = key.slice(7) as Pin
         if (state.config.linux.pins[id] !== state.boot.platform.defaultPins?.[id]) changed.add(key)
       } else if (key === 'theme') {
-        if (detectActivePreset(state.config.theme) !== 'ember' || hasCustomTokenOverrides(state.config.theme)) changed.add(key)
+        if (detectActivePreset(state.config.theme) !== 'icarus' || hasCustomTokenOverrides(state.config.theme)) changed.add(key)
       } else if (key === 'language') {
-        if (state.config.language !== 'auto') changed.add(key)
+        if (state.config.language !== 'en') changed.add(key)
       } else if (key === 'uiScale') {
         if (readUiScale() !== 'auto') changed.add(key)
       } else if (key === 'rememberWindowState') {
@@ -133,7 +133,7 @@ export async function resetActiveSettingsTab(hooks: ResetHooks): Promise<void> {
 
 export async function resetSetting(key: string, hooks: ResetHooks): Promise<void> {
   if (key.startsWith('runner-')) return resetOverrides([key])
-  if (key === 'language') return hooks.changeLanguage('auto')
+  if (key === 'language') return hooks.changeLanguage('en')
   if (key === 'bindings' || key === 'shaderReplace') {
     await hooks.changePath(key, '')
     return
@@ -146,7 +146,7 @@ export async function resetSetting(key: string, hooks: ResetHooks): Promise<void
     await applyUiScale()
     flashSaved(t('Saved'))
   } else if (key === 'theme') {
-    state.config.theme = buildThemeForPreset('ember')
+    state.config.theme = buildThemeForPreset('icarus')
     applyThemeToDocument(state.config.theme)
     views.renderPane()
     await saveConfig(t('Color Theme'))
